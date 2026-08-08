@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-08T14:20:00+03:00",
+  "title": "Design System: Кардіоінтерн",
+  "extensions": {
+    "colorMeta": {
+      "phosphor-green": { "role": "primary", "displayName": "Phosphor Green", "canonical": "#3ddc97", "tonalRamp": ["#123b2b", "#1f7a55", "#3ddc97"] },
+      "monitor-black": { "role": "neutral", "displayName": "Monitor Black", "canonical": "#101418", "tonalRamp": ["#101418", "#171c22", "#1e252d", "#2a333d"] },
+      "signal-cyan": { "role": "secondary", "displayName": "Signal Cyan", "canonical": "#4dd0e1", "tonalRamp": ["#173b42", "#2b8390", "#4dd0e1"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Question Headline", "purpose": "Поточне питання як головний фокус." },
+      "body": { "displayName": "Clinical Body", "purpose": "Варіанти відповіді та пояснення." },
+      "telemetry": { "displayName": "Telemetry", "purpose": "Номери, прогрес, клавіші та статуси." }
+    },
+    "shadows": [
+      { "name": "console-depth", "value": "0 20px 70px rgba(0,0,0,0.24)", "purpose": "М'яко відділяє основні консолі від моніторного фону." },
+      { "name": "signal-glow", "value": "0 0 10px rgba(61,220,151,0.55)", "purpose": "Тільки прогрес і малі активні індикатори." }
+    ],
+    "motion": [
+      { "name": "state-fast", "value": "150ms ease", "purpose": "Hover і зміна стану відповіді." },
+      { "name": "progress", "value": "220ms ease", "purpose": "Transform-based рух індикатора прогресу." }
+    ],
+    "breakpoints": [
+      { "name": "single-column", "value": "900px" },
+      { "name": "mobile", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Єдина головна дія поточного стану.",
+      "html": "<button class=\"primary-button\">Наступне питання →</button>",
+      "css": ".primary-button{min-height:50px;padding:13px 20px;border:1px solid #3ddc97;border-radius:7px;background:#3ddc97;color:#07140e;font-weight:700}"
+    },
+    {
+      "name": "Answer Control",
+      "kind": "button",
+      "refersTo": "answer-control",
+      "description": "Повноширинний варіант відповіді з цифровою клавішею.",
+      "html": "<button class=\"answer-button\"><span class=\"answer-key\">1</span><span class=\"answer-label\">Варіант відповіді</span></button>",
+      "css": ".answer-button{min-height:64px;padding:14px 18px;border:1px solid #2a333d;border-radius:8px;background:#1e252d;color:#e8edf2;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Clinical Monitor Desk",
+    "overview": "Темна навчальна консоль, у якій одне клінічне рішення є фокусом, а прогрес і журнал працюють як стримана телеметрія.",
+    "keyCharacteristics": ["one-question focus", "phosphor signal scarcity", "readable mobile controls", "monospace telemetry"],
+    "rules": [
+      { "name": "Signal Scarcity", "body": "Яскравий зелений тільки для дії, правильності й прогресу.", "section": "colors" },
+      { "name": "Readable Choice", "body": "Текст відповіді не менший за 16 px на мобільному.", "section": "typography" },
+      { "name": "Tonal First", "body": "Глибина спочатку створюється тоном і межею, потім тінню.", "section": "elevation" }
+    ],
+    "dos": ["Тримати одне питання головним фокусом.", "Кодувати правильність кольором, символом і текстом."],
+    "donts": ["Не перетворювати зелений на декор.", "Не зменшувати мобільні варіанти нижче 16 px.", "Не анімувати width або height."]
+  }
+}
