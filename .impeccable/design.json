@@ -42,6 +42,13 @@
       "description": "Повноширинний варіант відповіді з цифровою клавішею.",
       "html": "<button class=\"answer-button\"><span class=\"answer-key\">1</span><span class=\"answer-label\">Варіант відповіді</span></button>",
       "css": ".answer-button{min-height:64px;padding:14px 18px;border:1px solid #2a333d;border-radius:8px;background:#1e252d;color:#e8edf2;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:center}"
+    },
+    {
+      "name": "Session Reset Button",
+      "kind": "button",
+      "description": "Контурна другорядна дія для скидання поточного прогресу з підтвердженням.",
+      "html": "<button class=\"header-reset-button\" aria-label=\"Скинути поточний результат\"><svg aria-hidden=\"true\"></svg><span>Скинути</span></button>",
+      "css": ".header-reset-button{min-height:42px;padding:9px 12px;border:1px solid #2a333d;border-radius:7px;background:transparent;color:#8d9aa8;display:inline-flex;align-items:center;gap:8px}"
     }
   ],
   "narrative": {

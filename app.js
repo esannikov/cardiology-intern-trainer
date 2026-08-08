@@ -8,7 +8,7 @@
     "sourceBadge", "topicLabel", "questionEyebrow", "questionText", "answers",
     "feedback", "feedbackIcon", "feedbackTitle", "feedbackNote", "nextButton",
     "railCorrect", "railAnswered", "railAccuracy", "sessionLog", "finalScore",
-    "finalMessage", "resetButton"
+    "finalMessage", "resetButton", "headerResetButton"
   ].map(id => [id, document.getElementById(id)]));
 
   function hash(text) {
@@ -85,7 +85,12 @@
     els.feedbackNote.textContent = question.note;
     els.nextButton.disabled = false;
     els.scoreMetric.textContent = String(state.score);
+    updateResetAvailability();
     updateRail();
+  }
+
+  function updateResetAvailability() {
+    els.headerResetButton.disabled = state.index === 0 && !state.answered && state.score === 0 && state.log.length === 0;
   }
 
   function updateRail() {
@@ -140,6 +145,7 @@
         : `Точність ${percent}%. Пройдіть шпаргалку й повторіть тренажер ще раз.`;
     els.progressMetric.textContent = `${bank.length} / ${bank.length}`;
     els.progressBar.style.transform = "scaleX(1)";
+    updateResetAvailability();
     els.resetButton.focus();
   }
 
@@ -152,11 +158,19 @@
     els.questionView.hidden = false;
     els.resultView.hidden = true;
     renderQuestion();
+    updateResetAvailability();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function requestReset() {
+    const hasProgress = state.index > 0 || state.answered || state.score > 0 || state.log.length > 0;
+    if (!hasProgress) return;
+    if (window.confirm("Скинути поточний результат і повернутися до першого питання?")) reset();
   }
 
   els.nextButton.addEventListener("click", advance);
   els.resetButton.addEventListener("click", reset);
+  els.headerResetButton.addEventListener("click", requestReset);
   document.addEventListener("keydown", event => {
     if (!els.resultView.hidden && (event.key === "Enter" || event.key === " ")) return;
     if (!state.answered && ["1", "2", "3"].includes(event.key)) {
@@ -166,7 +180,7 @@
     }
   });
 
-  window.__cardioTrainer = { state, bank, answer, advance, reset, shuffledOptions };
+  window.__cardioTrainer = { state, bank, answer, advance, reset, requestReset, shuffledOptions };
 
   if (bank.length !== 160) {
     document.body.innerHTML = `<main style="padding:2rem;color:#ef5350;font-family:monospace">Помилка банку: очікувалося 160 питань, знайдено ${bank.length}.</main>`;
