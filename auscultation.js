@@ -234,13 +234,13 @@
 
   function drawPlaceholder(canvas, label) {
     const { ctx, width, height } = canvasContext(canvas);
-    ctx.strokeStyle = "rgba(61,220,151,.18)";
+    ctx.strokeStyle = "rgba(162,78,49,.18)";
     ctx.beginPath();
     ctx.moveTo(0, height / 2);
     ctx.lineTo(width, height / 2);
     ctx.stroke();
-    ctx.fillStyle = "#5d6874";
-    ctx.font = "500 18px IBM Plex Mono, monospace";
+    ctx.fillStyle = "#6b6d65";
+    ctx.font = "600 18px IBM Plex Sans Local, IBM Plex Sans, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(label, width / 2, height / 2 - 16);
   }
@@ -252,9 +252,9 @@
     const amplitude = height * .43;
     const step = width / points.length;
     ctx.lineWidth = 1.35;
-    ctx.strokeStyle = "#3ddc97";
-    ctx.shadowColor = "rgba(61,220,151,.42)";
-    ctx.shadowBlur = 5;
+    ctx.strokeStyle = "#a24e31";
+    ctx.shadowColor = "rgba(162,78,49,.18)";
+    ctx.shadowBlur = 2;
     ctx.beginPath();
     points.forEach(([min, max], index) => {
       const x = index * step;
@@ -265,9 +265,9 @@
     ctx.shadowBlur = 0;
     if (progress > 0) {
       const x = Math.min(width, Math.max(0, width * progress));
-      ctx.fillStyle = "rgba(77,208,225,.12)";
+      ctx.fillStyle = "rgba(83,96,68,.11)";
       ctx.fillRect(0, 0, x, height);
-      ctx.strokeStyle = "#4dd0e1";
+      ctx.strokeStyle = "#536044";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(x, 0);
