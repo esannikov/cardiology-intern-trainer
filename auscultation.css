@@ -131,6 +131,7 @@
 .condition-list { min-height: 0; max-height: none; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; padding: 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; -webkit-overflow-scrolling: touch; }
 .condition-group { margin: 14px 10px 6px; color: var(--ink-faint); font: 600 9px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .condition-button { width: 100%; min-height: 52px; padding: 10px 12px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--ink-dim); display: grid; grid-template-columns: 46px 1fr 8px; gap: 10px; align-items: center; text-align: left; cursor: pointer; }
+.condition-button.is-title-only { grid-template-columns: 1fr 8px; }
 .condition-button:hover { background: var(--panel-2); color: var(--ink); }
 .condition-button.is-active { border-color: rgba(61, 220, 151, .32); background: rgba(61, 220, 151, .08); color: var(--ink); }
 .condition-code { color: var(--phos); font: 600 10px/1 var(--mono); }
