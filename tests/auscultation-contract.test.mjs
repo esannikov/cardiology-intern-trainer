@@ -57,7 +57,7 @@ for (const designContract of [
   '--shadow-float:',
   'background: #173348',
   'font-family: "Commissioner"',
-  'font-family: "Literata"'
+  '--display: "Commissioner", system-ui, sans-serif'
 ]) {
   if (!css.includes(designContract)) failures.push(`Відсутній дизайн-контракт: ${designContract}`);
 }
@@ -65,9 +65,7 @@ if (!html.includes('<meta name="theme-color" content="#edf1f4">')) failures.push
 
 for (const font of [
   "assets/fonts/commissioner-cyrillic.woff2",
-  "assets/fonts/commissioner-latin.woff2",
-  "assets/fonts/literata-cyrillic.woff2",
-  "assets/fonts/literata-latin.woff2"
+  "assets/fonts/commissioner-latin.woff2"
 ]) {
   if (!fs.existsSync(path.join(root, font))) failures.push(`Відсутній локальний шрифт: ${font}`);
 }
