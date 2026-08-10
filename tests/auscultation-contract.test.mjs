@@ -8,6 +8,7 @@ const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "auscultation-data.js"), "utf8"), context);
 
 const cases = context.window.AUSCULTATION_CASES;
+const groupOrder = context.window.AUSCULTATION_GROUP_ORDER;
 const clinicalSources = context.window.AUSCULTATION_CLINICAL_SOURCES;
 const ids = new Set(cases.map(item => item.id));
 const audioPaths = cases.flatMap(item => item.recordings.map(recording => recording.src));
@@ -20,6 +21,18 @@ const failures = [];
 if (cases.length !== 23) failures.push(`Очікувалося 23 картки, отримано ${cases.length}.`);
 if (ids.size !== cases.length) failures.push("ID карток не унікальні.");
 if (accCases.length !== 21) failures.push(`Очікувався 21 ACC-патерн, отримано ${accCases.length}.`);
+
+const caseGroups = [...new Set(cases.map(item => item.group))];
+if (!Array.isArray(groupOrder)) failures.push("Не задано порядок секцій навігації.");
+else {
+  if (new Set(groupOrder).size !== groupOrder.length) failures.push("Порядок секцій містить дублікати.");
+  for (const group of caseGroups) {
+    if (!groupOrder.includes(group)) failures.push(`Секція не включена до навігації: ${group}.`);
+  }
+  for (const group of groupOrder) {
+    if (!caseGroups.includes(group)) failures.push(`Порожня секція в порядку навігації: ${group}.`);
+  }
+}
 
 for (const item of cases) {
   for (const field of ["title", "short", "group", "timing", "hallmark", "site", "position", "radiation", "maneuver", "cycle"]) {
@@ -51,6 +64,9 @@ for (const id of [
 if (!app.includes("slice(0, Math.min(10, byCase.size))")) failures.push("Екзамен не обмежено десятьма випадками.");
 if (!app.includes("[item.case, ...distractors]")) failures.push("Не знайдено контракт трьох варіантів відповіді.");
 if (!app.includes("function resetExam()")) failures.push("Не знайдено скидання результату.");
+if (!app.includes("function groupedNavigationEntries()")) failures.push("Навігацію не згруповано за секціями.");
+if (!app.includes("optionGroup.label = section.group")) failures.push("Мобільний список не має згрупованих optgroup.");
+if (!app.includes("function syncConditionSelection()")) failures.push("Активна вада не синхронізується без перебудови меню.");
 
 for (const designContract of [
   '--paper: #fbf5e9',
@@ -58,6 +74,9 @@ for (const designContract of [
   '--rust: #a24e31',
   '--shadow-float:',
   'CRRT ICU paper system',
+  'grid-template-rows: auto minmax(0, 1fr)',
+  'overscroll-behavior-y: contain',
+  '-webkit-overflow-scrolling: touch',
   'font-family: "IBM Plex Sans Local"',
   'font-family: "Manrope Local"'
 ]) {
