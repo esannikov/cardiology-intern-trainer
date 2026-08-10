@@ -16,7 +16,7 @@ Primary users are first-year medical interns preparing from the provided cardiac
 
 ## Product Purpose
 
-Turn the supplied 110-question source bank plus 50 closely related questions into a repeatable multiple-choice trainer. Success means the learner can answer one question at a time, see immediate feedback, track correct answers during the session, and reset the session at the end.
+Turn the supplied 110-question source bank plus 50 closely related questions into a repeatable multiple-choice trainer, and add an adult-cardiology auscultation lab. Success means the learner can answer one question at a time, hear and compare named heart-sound patterns, see a live phonocardiogram, take a three-choice audio exam, track correct answers, and reset each session.
 
 ## Positioning
 
@@ -34,6 +34,9 @@ The trainer is a separate page-project beside the existing anesthesiology portal
 - End state with a reset control that clears the counter and restarts the trainer.
 - Mobile body and answer text must remain comfortably readable.
 - A separate concise PDF answer sheet covers every question.
+- A separate auscultation atlas covers the complete 21-pattern ACC Heart Songs curriculum plus normal and multivalvular BMD-HS examples.
+- The auscultation exam uses 10 random recordings, exactly three choices, a running score, guided and audio-only modes, and a result reset.
+- ACC and BMD-HS audio remains unmodified; source, rights basis, and dataset license stay visible.
 - Clinical content is educational and does not replace current protocols or specialist judgment.
 
 ## Brand Commitments
