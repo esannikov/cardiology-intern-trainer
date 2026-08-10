@@ -2,7 +2,9 @@
   "use strict";
 
   const cases = window.AUSCULTATION_CASES || [];
+  const groupOrder = window.AUSCULTATION_GROUP_ORDER || [];
   const clinicalSources = window.AUSCULTATION_CLINICAL_SOURCES || {};
+  const ukrainianCollator = new Intl.Collator("uk", { numeric: true, sensitivity: "base" });
   const siteLabels = {
     aortic: "Аортальна точка",
     pulmonic: "Точка легеневої артерії",
@@ -70,37 +72,63 @@
     return item.recordings.filter(recordingAvailable);
   }
 
+  function groupedNavigationEntries() {
+    const declaredGroups = new Set(groupOrder);
+    const fallbackGroups = [...new Set(cases.map(item => item.group))]
+      .filter(group => !declaredGroups.has(group))
+      .sort(ukrainianCollator.compare);
+
+    return [...groupOrder, ...fallbackGroups].map(group => ({
+      group,
+      entries: cases
+        .map((item, index) => ({ item, index }))
+        .filter(entry => entry.item.group === group)
+        .sort((a, b) => ukrainianCollator.compare(a.item.title, b.item.title))
+    })).filter(section => section.entries.length > 0);
+  }
+
   function renderConditionNavigation() {
     els.conditionList.replaceChildren();
     els.conditionSelect.replaceChildren();
-    let currentGroup = "";
-    cases.forEach((item, index) => {
-      if (item.group !== currentGroup) {
-        currentGroup = item.group;
-        const group = document.createElement("p");
-        group.className = "condition-group";
-        group.textContent = currentGroup;
-        els.conditionList.append(group);
-      }
-      const hasAudio = availableRecordings(item).length > 0;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = `condition-button${index === atlasState.caseIndex ? " is-active" : ""}`;
-      button.dataset.caseIndex = String(index);
-      button.setAttribute("aria-pressed", String(index === atlasState.caseIndex));
-      button.innerHTML = `<span class="condition-code">${item.short}</span><span class="condition-name">${item.title}</span><span class="availability-dot${hasAudio ? "" : " pending"}" title="${hasAudio ? "Аудіо доступне" : "ACC-файл ще не імпортовано"}"></span>`;
-      button.addEventListener("click", () => renderCase(index));
-      els.conditionList.append(button);
+    groupedNavigationEntries().forEach(section => {
+      const group = document.createElement("p");
+      group.className = "condition-group";
+      group.textContent = section.group;
+      els.conditionList.append(group);
 
-      const option = document.createElement("option");
-      option.value = String(index);
-      option.textContent = `${item.short} — ${item.title}${hasAudio ? "" : " · очікує файл"}`;
-      option.selected = index === atlasState.caseIndex;
-      els.conditionSelect.append(option);
+      const optionGroup = document.createElement("optgroup");
+      optionGroup.label = section.group;
+      section.entries.forEach(({ item, index }) => {
+        const hasAudio = availableRecordings(item).length > 0;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `condition-button${index === atlasState.caseIndex ? " is-active" : ""}`;
+        button.dataset.caseIndex = String(index);
+        button.setAttribute("aria-pressed", String(index === atlasState.caseIndex));
+        button.innerHTML = `<span class="condition-code">${item.short}</span><span class="condition-name">${item.title}</span><span class="availability-dot${hasAudio ? "" : " pending"}" title="${hasAudio ? "Аудіо доступне" : "ACC-файл ще не імпортовано"}"></span>`;
+        button.addEventListener("click", () => renderCase(index));
+        els.conditionList.append(button);
+
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = `${item.short} — ${item.title}${hasAudio ? "" : " · очікує файл"}`;
+        option.selected = index === atlasState.caseIndex;
+        optionGroup.append(option);
+      });
+      els.conditionSelect.append(optionGroup);
     });
     const readyCases = cases.filter(item => availableRecordings(item).length > 0).length;
     const readyTracks = cases.reduce((sum, item) => sum + availableRecordings(item).length, 0);
     els.readyCount.textContent = `${readyTracks} записів / ${readyCases} патернів`;
+  }
+
+  function syncConditionSelection() {
+    els.conditionList.querySelectorAll(".condition-button").forEach(button => {
+      const active = Number(button.dataset.caseIndex) === atlasState.caseIndex;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    els.conditionSelect.value = String(atlasState.caseIndex);
   }
 
   function stopAudio(audio) {
@@ -170,7 +198,7 @@
       els.audioNotice.textContent = "Картка готова; потрібен імпорт ліцензованого ACC-треку.";
       drawPlaceholder(els.waveform, "ACC AUDIO / ФАЙЛ ЩЕ НЕ ІМПОРТОВАНО");
     }
-    renderConditionNavigation();
+    syncConditionSelection();
     if (scroll && window.innerWidth < 761) document.querySelector(".sound-console").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
