@@ -100,18 +100,19 @@
       optionGroup.label = section.group;
       section.entries.forEach(({ item, index }) => {
         const hasAudio = availableRecordings(item).length > 0;
+        const navigationShort = item.navigationShort ?? item.short;
         const button = document.createElement("button");
         button.type = "button";
-        button.className = `condition-button${index === atlasState.caseIndex ? " is-active" : ""}`;
+        button.className = `condition-button${navigationShort ? "" : " is-title-only"}${index === atlasState.caseIndex ? " is-active" : ""}`;
         button.dataset.caseIndex = String(index);
         button.setAttribute("aria-pressed", String(index === atlasState.caseIndex));
-        button.innerHTML = `<span class="condition-code">${item.short}</span><span class="condition-name">${item.title}</span><span class="availability-dot${hasAudio ? "" : " pending"}" title="${hasAudio ? "Аудіо доступне" : "ACC-файл ще не імпортовано"}"></span>`;
+        button.innerHTML = `${navigationShort ? `<span class="condition-code">${navigationShort}</span>` : ""}<span class="condition-name">${item.title}</span><span class="availability-dot${hasAudio ? "" : " pending"}" title="${hasAudio ? "Аудіо доступне" : "ACC-файл ще не імпортовано"}"></span>`;
         button.addEventListener("click", () => renderCase(index));
         els.conditionList.append(button);
 
         const option = document.createElement("option");
         option.value = String(index);
-        option.textContent = `${item.short} — ${item.title}${hasAudio ? "" : " · очікує файл"}`;
+        option.textContent = `${navigationShort ? `${navigationShort} — ` : ""}${item.title}${hasAudio ? "" : " · очікує файл"}`;
         option.selected = index === atlasState.caseIndex;
         optionGroup.append(option);
       });

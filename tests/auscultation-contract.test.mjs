@@ -21,6 +21,7 @@ const failures = [];
 if (cases.length !== 23) failures.push(`Очікувалося 23 картки, отримано ${cases.length}.`);
 if (ids.size !== cases.length) failures.push("ID карток не унікальні.");
 if (accCases.length !== 21) failures.push(`Очікувався 21 ACC-патерн, отримано ${accCases.length}.`);
+if (cases.find(item => item.id === "innocent")?.navigationShort !== "") failures.push("У меню функціонального шуму не прибрано дублюючий короткий підпис.");
 
 const caseGroups = [...new Set(cases.map(item => item.group))];
 if (!Array.isArray(groupOrder)) failures.push("Не задано порядок секцій навігації.");
