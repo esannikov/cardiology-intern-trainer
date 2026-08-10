@@ -2,6 +2,7 @@
   "use strict";
 
   const cases = window.AUSCULTATION_CASES || [];
+  const clinicalSources = window.AUSCULTATION_CLINICAL_SOURCES || {};
   const siteLabels = {
     aortic: "Аортальна точка",
     pulmonic: "Точка легеневої артерії",
@@ -13,8 +14,10 @@
     "caseGroup", "sourceStatus", "caseShort", "caseTitle", "caseTiming",
     "recordingSelect", "waveform", "timeReadout", "playButton", "playIcon",
     "playLabel", "scrubber", "audioNotice", "repeatButton", "audioPlayer",
-    "caseHallmark", "cyclePattern", "activeSiteLabel", "casePosition",
-    "caseRadiation", "caseManeuver", "examStart", "examQuestion", "examResult",
+    "caseHallmark", "recognitionCues", "caseConfirm", "caseDifferentiate",
+    "recognitionDetails", "caseTechnique", "casePitfall", "caseSources",
+    "cyclePattern", "activeSiteLabel", "casePosition", "caseRadiation",
+    "caseManeuver", "examStart", "examQuestion", "examResult",
     "startExamButton", "examProgress", "examScore", "examVisual", "examWaveform",
     "examSite", "examPlayButton", "examAnswers", "examFeedback", "nextExamButton",
     "examAudio", "examFinalScore", "examFinalMessage", "restartExamButton", "resetExamButton"
@@ -116,6 +119,25 @@
     els.caseTitle.textContent = item.title;
     els.caseTiming.textContent = item.timing;
     els.caseHallmark.textContent = item.hallmark;
+    els.recognitionCues.replaceChildren(...item.listenFor.map(cue => {
+      const listItem = document.createElement("li");
+      listItem.textContent = cue;
+      return listItem;
+    }));
+    els.caseConfirm.textContent = item.confirm;
+    els.caseDifferentiate.textContent = item.differentiate;
+    els.caseTechnique.textContent = item.technique;
+    els.casePitfall.textContent = item.pitfall;
+    els.caseSources.replaceChildren(...item.sourceKeys.map(key => {
+      const source = clinicalSources[key];
+      const link = document.createElement("a");
+      link.href = source.url;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.textContent = source.label;
+      return link;
+    }));
+    els.recognitionDetails.open = false;
     els.cyclePattern.textContent = item.cycle;
     els.activeSiteLabel.textContent = siteLabels[item.site];
     els.casePosition.textContent = item.position;
@@ -350,7 +372,7 @@
     });
     els.examFeedback.hidden = false;
     els.examFeedback.classList.toggle("bad", !correct);
-    els.examFeedback.innerHTML = `<strong>${correct ? "Правильно" : `Правильна відповідь: ${item.case.title}`}</strong><br>${item.case.hallmark}`;
+    els.examFeedback.innerHTML = `<strong>${correct ? "Правильно" : `Правильна відповідь: ${item.case.title}`}</strong><br>${item.case.hallmark}<span class="feedback-listen"><b>Слуховий ключ:</b> ${item.case.listenFor[0]}</span>`;
     els.nextExamButton.disabled = false;
   }
 

@@ -3,21 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101418">
+  <meta name="theme-color" content="#edf1f4">
   <title>Аускультація — Кардіоінтерн</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta name="description" content="Інтерактивний атлас і аудіоекзамен з аускультації вад серця для інтернів дорослої кардіології.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="auscultation.css">
 </head>
-<body>
+<body class="auscultation-page">
   <!--
     DIRECTION CONTRACT
-    THESIS: Аудіотренажер дорослої аускультації, де звук, фонокардіограма й клінічний орієнтир читаються як один навчальний кадр.
-    OWN-WORLD: Чинний темний клінічний монітор «Кардіоінтерна», фосфорний зелений, ціанова навігація, моноширинні вимірювання.
-    STORY: Обрати ваду → почути патерн → побачити форму → локалізувати точку → перевірити себе в екзамені.
+    THESIS: Аудіотренажер дорослої аускультації, де звук, форма аудіосигналу й клінічний орієнтир читаються як один навчальний кадр.
+    OWN-WORLD: Світла тактильна Clinical Atelier-система: темна навігаційна рейка, об'ємні паперові картки, окремий інструментальний монітор і семантичні сигнали слуху, перевірки, диференціації та пастки.
+    STORY: Обрати ваду → почути патерн → впізнати три ознаки → перевірити й відрізнити → скласти екзамен.
     FIRST VIEWPORT: Навігація, перелік вад і повний плеєр активної картки з живою фонокардіограмою та точкою аускультації.
     FORM: Clinical auscultation console; master-detail atlas with a focused exam state.
     FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
@@ -68,9 +66,9 @@
           </div>
         </div>
 
-        <section class="monitor" aria-label="Фонокардіограма">
+        <section class="monitor" aria-label="Форма аудіосигналу">
           <div class="monitor-head">
-            <span>PCG / АУДІОСИГНАЛ</span>
+            <span>ФОРМА АУДІОСИГНАЛУ</span>
             <span id="timeReadout">00:00 / 00:00</span>
           </div>
           <canvas id="waveform" width="1200" height="260" aria-label="Форма звукової хвилі поточного запису"></canvas>
@@ -92,10 +90,51 @@
         </section>
 
         <div class="clinical-grid">
-          <section class="clinical-card key-card">
-            <p class="eyebrow">ЩО ВПІЗНАТИ</p>
-            <p id="caseHallmark" class="hallmark"></p>
-            <div id="cyclePattern" class="pattern-code"></div>
+          <section class="clinical-card recognition-card" aria-labelledby="recognitionTitle">
+            <div class="recognition-lead">
+              <p class="signal-label signal-listen">Слуховий ключ</p>
+              <h3 id="recognitionTitle">Що впізнати</h3>
+              <p id="caseHallmark" class="hallmark"></p>
+              <ol id="recognitionCues" class="recognition-cues"></ol>
+              <div id="cyclePattern" class="pattern-code"></div>
+            </div>
+
+            <div class="recognition-actions">
+              <section class="recognition-row recognition-confirm" aria-labelledby="confirmTitle">
+                <p class="signal-label signal-confirm">Перевірка</p>
+                <h4 id="confirmTitle">Як підтвердити патерн</h4>
+                <p id="caseConfirm"></p>
+              </section>
+              <section class="recognition-row recognition-compare" aria-labelledby="compareTitle">
+                <p class="signal-label signal-compare">Диференціація</p>
+                <h4 id="compareTitle">Не переплутати</h4>
+                <p id="caseDifferentiate"></p>
+              </section>
+            </div>
+
+            <details id="recognitionDetails" class="recognition-details">
+              <summary>
+                <span>Детальна техніка, пастка і джерела</span>
+                <svg class="details-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 12h12"/>
+                  <path class="details-icon-vertical" d="M12 6v12"/>
+                </svg>
+              </summary>
+              <div class="details-content">
+                <section class="detail-section detail-technique">
+                  <p class="signal-label signal-technique">Техніка</p>
+                  <p id="caseTechnique"></p>
+                </section>
+                <section class="detail-section detail-pitfall">
+                  <p class="signal-label signal-pitfall">Клінічна пастка</p>
+                  <p id="casePitfall"></p>
+                </section>
+                <section class="detail-section detail-sources">
+                  <p class="signal-label signal-source">Перевірено за джерелами</p>
+                  <div id="caseSources" class="case-sources"></div>
+                </section>
+              </div>
+            </details>
           </section>
 
           <section class="clinical-card map-card">
@@ -128,7 +167,7 @@
           <p>10 випадкових записів, три варіанти, одна правильна відповідь. Оберіть рівень підказок.</p>
           <div class="mode-grid">
             <button type="button" class="mode-card is-selected" data-mode="guided" aria-pressed="true">
-              <span class="mode-index">01</span><strong>З фонокардіограмою</strong><small>Форма хвилі й точка аускультації видимі.</small>
+              <span class="mode-index">01</span><strong>З формою сигналу</strong><small>Амплітудна хвиля й точка аускультації видимі.</small>
             </button>
             <button type="button" class="mode-card" data-mode="blind" aria-pressed="false">
               <span class="mode-index">02</span><strong>Лише звук</strong><small>Без хвилі, назви джерела й локалізації.</small>
@@ -143,7 +182,7 @@
             <span>ПРАВИЛЬНО <strong id="examScore">0</strong></span>
           </div>
           <div id="examVisual" class="exam-audio-frame">
-            <canvas id="examWaveform" width="1200" height="230" aria-label="Фонокардіограма екзаменаційного запису"></canvas>
+            <canvas id="examWaveform" width="1200" height="230" aria-label="Форма аудіосигналу екзаменаційного запису"></canvas>
             <div id="examSite" class="exam-site"></div>
           </div>
           <button id="examPlayButton" class="play-button exam-play" type="button"><span aria-hidden="true">▶</span> Прослухати запис</button>
