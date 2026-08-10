@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-08T14:20:00+03:00",
+  "generatedAt": "2026-08-10T21:00:00+03:00",
   "title": "Design System: Кардіоінтерн",
   "extensions": {
     "colorMeta": {
@@ -22,7 +22,9 @@
       { "name": "progress", "value": "220ms ease", "purpose": "Transform-based рух індикатора прогресу." }
     ],
     "breakpoints": [
+      { "name": "auscultation-stack", "value": "1080px" },
       { "name": "single-column", "value": "900px" },
+      { "name": "auscultation-mobile", "value": "760px" },
       { "name": "mobile", "value": "600px" }
     ]
   },
@@ -49,12 +51,26 @@
       "description": "Контурна другорядна дія для скидання поточного прогресу з підтвердженням.",
       "html": "<button class=\"header-reset-button\" aria-label=\"Скинути поточний результат\"><svg aria-hidden=\"true\"></svg><span>Скинути</span></button>",
       "css": ".header-reset-button{min-height:42px;padding:9px 12px;border:1px solid #2a333d;border-radius:7px;background:transparent;color:#8d9aa8;display:inline-flex;align-items:center;gap:8px}"
+    },
+    {
+      "name": "Auscultation Module Tabs",
+      "kind": "nav",
+      "description": "Два рівноправні режими: атлас і аудіоекзамен.",
+      "html": "<nav class=\"ds-module-nav\"><button class=\"ds-module-tab is-active\">Атлас</button><button class=\"ds-module-tab\">Екзамен</button></nav>",
+      "css": ".ds-module-nav{display:inline-flex;padding:3px;border:1px solid #2a333d;border-radius:8px;background:#171c22}.ds-module-tab{min-height:38px;padding:8px 14px;border:0;border-radius:5px;background:transparent;color:#8d9aa8}.ds-module-tab.is-active{background:#1e252d;color:#3ddc97;box-shadow:inset 0 -2px #3ddc97}"
+    },
+    {
+      "name": "PCG Monitor",
+      "kind": "custom",
+      "description": "Темна інструментальна поверхня для живої фонокардіограми й схеми серцевого циклу.",
+      "html": "<div class=\"ds-pcg\"><span>PCG / АУДІОСИГНАЛ</span><svg viewBox=\"0 0 320 80\" aria-label=\"Фонокардіограма\"><path d=\"M0 40h35l6-25 8 50 8-34 8 18h40l7-27 8 53 8-38 8 20h184\"/></svg></div>",
+      "css": ".ds-pcg{padding:12px;border:1px solid #34414e;border-radius:8px;background:#0b1014;color:#5d6874;font:500 10px IBM Plex Mono,monospace}.ds-pcg svg{display:block;width:100%;margin-top:12px}.ds-pcg path{fill:none;stroke:#3ddc97;stroke-width:2}"
     }
   ],
   "narrative": {
     "northStar": "Clinical Monitor Desk",
     "overview": "Темна навчальна консоль, у якій одне клінічне рішення є фокусом, а прогрес і журнал працюють як стримана телеметрія.",
-    "keyCharacteristics": ["one-question focus", "phosphor signal scarcity", "readable mobile controls", "monospace telemetry"],
+    "keyCharacteristics": ["one-decision focus", "phosphor signal scarcity", "readable mobile controls", "monospace telemetry", "live PCG as instrument layer"],
     "rules": [
       { "name": "Signal Scarcity", "body": "Яскравий зелений тільки для дії, правильності й прогресу.", "section": "colors" },
       { "name": "Readable Choice", "body": "Текст відповіді не менший за 16 px на мобільному.", "section": "typography" },

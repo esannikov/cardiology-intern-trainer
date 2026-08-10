@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101418">
+  <title>Аускультація — Кардіоінтерн</title>
+  <meta name="description" content="Інтерактивний атлас і аудіоекзамен з аускультації вад серця для інтернів дорослої кардіології.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auscultation.css">
+</head>
+<body>
+  <!--
+    DIRECTION CONTRACT
+    THESIS: Аудіотренажер дорослої аускультації, де звук, фонокардіограма й клінічний орієнтир читаються як один навчальний кадр.
+    OWN-WORLD: Чинний темний клінічний монітор «Кардіоінтерна», фосфорний зелений, ціанова навігація, моноширинні вимірювання.
+    STORY: Обрати ваду → почути патерн → побачити форму → локалізувати точку → перевірити себе в екзамені.
+    FIRST VIEWPORT: Навігація, перелік вад і повний плеєр активної картки з живою фонокардіограмою та точкою аускультації.
+    FORM: Clinical auscultation console; master-detail atlas with a focused exam state.
+    FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+  -->
+  <header class="topbar aus-topbar">
+    <a class="brand" href="index.html" aria-label="Кардіоінтерн — повернутися до тестів">
+      <svg class="brand-mark" viewBox="0 0 48 32" aria-hidden="true">
+        <path d="M1 17h9l3-9 6 19 5-14 4 8h7l3-5h9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><strong>КАРДІО</strong><em>АУСКУЛЬТАЦІЯ</em></span>
+    </a>
+    <nav class="module-nav" aria-label="Режим модуля">
+      <button class="module-tab is-active" type="button" data-view="atlas" aria-pressed="true">Атлас</button>
+      <button class="module-tab" type="button" data-view="exam" aria-pressed="false">Екзамен</button>
+    </nav>
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 160 питань</a>
+  </header>
+
+  <main class="aus-shell">
+    <section id="atlasView" class="atlas-view">
+      <aside class="condition-rail" aria-label="Перелік аускультативних патернів">
+        <div class="rail-intro">
+          <p class="eyebrow">ДОРОСЛА КАРДІОЛОГІЯ</p>
+          <h1>Атлас звуків</h1>
+          <p><strong id="readyCount">0</strong> записів доступно зараз. ACC-треки з’являються автоматично після імпорту ліцензованого пакета.</p>
+        </div>
+        <label class="mobile-condition-select">
+          <span>Оберіть патерн</span>
+          <select id="conditionSelect"></select>
+        </label>
+        <div id="conditionList" class="condition-list"></div>
+      </aside>
+
+      <article class="sound-console" aria-live="polite">
+        <div class="sound-heading">
+          <div>
+            <div class="sound-badges">
+              <span id="caseGroup" class="badge">КЛАПАННІ ВАДИ</span>
+              <span id="sourceStatus" class="source-status">АУДІО ГОТОВЕ</span>
+            </div>
+            <p id="caseShort" class="eyebrow">AS</p>
+            <h2 id="caseTitle">Аортальний стеноз</h2>
+            <p id="caseTiming" class="case-timing"></p>
+          </div>
+          <div class="source-switcher">
+            <label for="recordingSelect">Запис</label>
+            <select id="recordingSelect"></select>
+          </div>
+        </div>
+
+        <section class="monitor" aria-label="Фонокардіограма">
+          <div class="monitor-head">
+            <span>PCG / АУДІОСИГНАЛ</span>
+            <span id="timeReadout">00:00 / 00:00</span>
+          </div>
+          <canvas id="waveform" width="1200" height="260" aria-label="Форма звукової хвилі поточного запису"></canvas>
+          <div class="cycle-strip" aria-label="Навчальна схема серцевого циклу">
+            <span class="tone">S1</span><span class="phase systole">СИСТОЛА</span><span class="tone">S2</span><span class="phase diastole">ДІАСТОЛА</span>
+          </div>
+          <p class="cycle-note">Смуга циклу — навчальна схема; вона не є автоматичною сегментацією конкретного запису.</p>
+          <div class="player-row">
+            <button id="playButton" class="play-button" type="button" aria-label="Відтворити запис">
+              <span id="playIcon" aria-hidden="true">▶</span><span id="playLabel">Слухати</span>
+            </button>
+            <div class="scrub-wrap">
+              <input id="scrubber" type="range" min="0" max="1000" value="0" aria-label="Позиція відтворення">
+              <span id="audioNotice">Оберіть запис і натисніть «Слухати».</span>
+            </div>
+            <button id="repeatButton" class="icon-button" type="button" aria-pressed="false" aria-label="Повторювати запис" title="Повторювати запис">↻</button>
+          </div>
+          <audio id="audioPlayer" preload="metadata"></audio>
+        </section>
+
+        <div class="clinical-grid">
+          <section class="clinical-card key-card">
+            <p class="eyebrow">ЩО ВПІЗНАТИ</p>
+            <p id="caseHallmark" class="hallmark"></p>
+            <div id="cyclePattern" class="pattern-code"></div>
+          </section>
+
+          <section class="clinical-card map-card">
+            <div class="card-head"><p class="eyebrow">ДЕ СЛУХАТИ</p><span id="activeSiteLabel"></span></div>
+            <div class="chest-map" aria-label="Стандартні точки аускультації">
+              <svg viewBox="0 0 260 235" role="img" aria-label="Схема грудної клітки з точками аускультації">
+                <path class="torso-line" d="M82 24c15 12 27 17 48 17s33-5 48-17m-72 15-18 22-25 8-13 33 18 116m86-179 18 22 25 8 13 33-18 116M130 41v165M83 75c18-14 76-14 94 0M72 114c25-14 91-14 116 0M69 156c31-11 91-11 122 0"/>
+                <g class="site-point" data-site="aortic"><circle cx="151" cy="78" r="10"/><text x="168" y="82">A</text></g>
+                <g class="site-point" data-site="pulmonic"><circle cx="109" cy="78" r="10"/><text x="83" y="82">P</text></g>
+                <g class="site-point" data-site="tricuspid"><circle cx="117" cy="127" r="10"/><text x="90" y="132">T</text></g>
+                <g class="site-point" data-site="mitral"><circle cx="157" cy="151" r="10"/><text x="174" y="156">M</text></g>
+              </svg>
+            </div>
+          </section>
+
+          <dl class="clinical-card facts-card">
+            <div><dt>Положення</dt><dd id="casePosition"></dd></div>
+            <div><dt>Іррадіація</dt><dd id="caseRadiation"></dd></div>
+            <div><dt>Маневр</dt><dd id="caseManeuver"></dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <section id="examView" class="exam-view" hidden>
+      <div class="exam-panel">
+        <div id="examStart" class="exam-start">
+          <p class="eyebrow">АУДІОЕКЗАМЕН</p>
+          <h1>Розпізнайте патерн на слух.</h1>
+          <p>10 випадкових записів, три варіанти, одна правильна відповідь. Оберіть рівень підказок.</p>
+          <div class="mode-grid">
+            <button type="button" class="mode-card is-selected" data-mode="guided" aria-pressed="true">
+              <span class="mode-index">01</span><strong>З фонокардіограмою</strong><small>Форма хвилі й точка аускультації видимі.</small>
+            </button>
+            <button type="button" class="mode-card" data-mode="blind" aria-pressed="false">
+              <span class="mode-index">02</span><strong>Лише звук</strong><small>Без хвилі, назви джерела й локалізації.</small>
+            </button>
+          </div>
+          <button id="startExamButton" class="primary-button" type="button">Почати екзамен <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div id="examQuestion" class="exam-question" hidden>
+          <div class="exam-topline">
+            <span id="examProgress">ВИПАДОК 01 / 10</span>
+            <span>ПРАВИЛЬНО <strong id="examScore">0</strong></span>
+          </div>
+          <div id="examVisual" class="exam-audio-frame">
+            <canvas id="examWaveform" width="1200" height="230" aria-label="Фонокардіограма екзаменаційного запису"></canvas>
+            <div id="examSite" class="exam-site"></div>
+          </div>
+          <button id="examPlayButton" class="play-button exam-play" type="button"><span aria-hidden="true">▶</span> Прослухати запис</button>
+          <h2>Який аускультативний патерн ви чуєте?</h2>
+          <div id="examAnswers" class="exam-answers" role="group" aria-label="Варіанти відповіді"></div>
+          <div id="examFeedback" class="exam-feedback" hidden></div>
+          <button id="nextExamButton" class="primary-button" type="button" disabled>Наступний випадок <span aria-hidden="true">→</span></button>
+          <audio id="examAudio" preload="metadata"></audio>
+        </div>
+
+        <div id="examResult" class="exam-result" hidden>
+          <p class="eyebrow">ЕКЗАМЕН ЗАВЕРШЕНО</p>
+          <h1>Результат зафіксовано.</h1>
+          <div class="result-score"><strong id="examFinalScore">0</strong><span>/ 10</span></div>
+          <p id="examFinalMessage"></p>
+          <div class="result-actions">
+            <button id="restartExamButton" class="primary-button" type="button">Пройти ще раз</button>
+            <button id="resetExamButton" class="secondary-button" type="button">Скинути результат</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="source-panel" aria-labelledby="sourcesTitle">
+      <div>
+        <p class="eyebrow">ПОХОДЖЕННЯ АУДІО</p>
+        <h2 id="sourcesTitle">Джерела й права</h2>
+      </div>
+      <div class="source-columns">
+        <p><strong>BMD‑HS Dataset</strong><br>Оригінальні WAV без редагування, CC BY‑NC‑ND 4.0; у модулі використано записи пацієнтів 20+ років.</p>
+        <p><strong>ACC Heart Songs for Institutions</strong><br>Інтеграція для навчальної системи інтернів Інституту Амосова за письмовим дозволом, підтвердженим замовником.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>КАРДІОІНТЕРН / АУСКУЛЬТАЦІЯ</span>
+    <span>Навчальний модуль · не замінює огляд пацієнта та ехокардіографію</span>
+  </footer>
+
+  <script src="auscultation-data.js"></script>
+  <script src="auscultation.js"></script>
+</body>
+</html>
