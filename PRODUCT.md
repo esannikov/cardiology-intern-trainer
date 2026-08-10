@@ -16,7 +16,7 @@ Primary users are first-year medical interns preparing from the provided cardiac
 
 ## Product Purpose
 
-Turn the supplied 110-question source bank plus 50 closely related questions into a repeatable multiple-choice trainer, and add an adult-cardiology auscultation lab. Success means the learner can answer one question at a time, hear and compare named heart-sound patterns, see a live phonocardiogram, take a three-choice audio exam, track correct answers, and reset each session.
+Turn the supplied 110-question source bank plus 50 closely related questions into a repeatable multiple-choice trainer, and add an adult-cardiology auscultation lab. Success means the learner can answer one question at a time, hear and compare named heart-sound patterns, see the decoded audio waveform, take a three-choice audio exam, track correct answers, and reset each session.
 
 ## Positioning
 
@@ -41,7 +41,7 @@ The trainer is a separate page-project beside the existing anesthesiology portal
 
 ## Brand Commitments
 
-Reuse the established anesthesiology portal's dark clinical-monitor visual language: near-black surfaces, phosphor green as the primary state color, restrained cyan/amber/red semantics, Inter for interface text, and IBM Plex Mono for measurements and counters.
+Reuse the established anesthesiology portal's task structure while giving the auscultation lab its own Clinical Atelier identity. The trainer keeps IBM Plex; the auscultation surface uses self-hosted Commissioner for interface reading and Literata for clinical headings. Its warm-white floating cards, deep-blue navigation rail, inset sound monitor and distinct blue, mint, violet and amber learning signals create a tactile clinical object instead of a generic dark dashboard.
 
 ## Evidence on Hand
 
