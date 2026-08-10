@@ -1,50 +1,77 @@
 @font-face {
-  font-family: "Commissioner";
+  font-family: "IBM Plex Sans Local";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 700;
   font-display: swap;
-  src: url("assets/fonts/commissioner-cyrillic.woff2") format("woff2");
+  src: url("assets/fonts/ibm-plex-sans-cyrillic.woff2") format("woff2");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-  font-family: "Commissioner";
+  font-family: "IBM Plex Sans Local";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 700;
   font-display: swap;
-  src: url("assets/fonts/commissioner-latin.woff2") format("woff2");
+  src: url("assets/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Manrope Local";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("assets/fonts/manrope-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Manrope Local";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("assets/fonts/manrope-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 .auscultation-page {
-  --bg: #edf1f4;
-  --panel: #ffffff;
-  --panel-2: #f4f7f8;
-  --line: rgba(24, 49, 68, .17);
-  --line-soft: rgba(24, 49, 68, .1);
-  --ink: #172a3a;
-  --ink-dim: #526779;
-  --ink-faint: #748796;
-  --phos: #087f70;
-  --phos-dim: #06665b;
-  --cyan: #126ca2;
-  --amber: #c36b10;
-  --red: #b8434b;
-  --violet: #7150a0;
-  --listen: #126ca2;
-  --confirm: #087f70;
-  --compare: #7150a0;
-  --pitfall: #c36b10;
-  --source: #466cc5;
-  --radius: 22px;
-  --shadow-float: 0 2px 4px rgba(27, 48, 63, .08), 0 18px 48px rgba(39, 58, 73, .12);
-  --shadow-card: 0 1px 2px rgba(27, 48, 63, .08), 0 10px 28px rgba(39, 58, 73, .09);
-  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(24, 49, 68, .04);
-  --sans: "Commissioner", system-ui, sans-serif;
-  --mono: "Commissioner", system-ui, sans-serif;
-  --display: "Commissioner", system-ui, sans-serif;
+  --paper: #fbf5e9;
+  --paper-deep: #f1e6d3;
+  --muted: #62645d;
+  --olive: #536044;
+  --olive-dark: #3c4832;
+  --olive-soft: #dfe5d4;
+  --rust: #a24e31;
+  --rust-soft: #f2ddd3;
+  --bg: #fbf5e9;
+  --panel: #fffaf0;
+  --panel-2: #f1e6d3;
+  --line: #d7cdb9;
+  --line-soft: rgba(83, 96, 68, .14);
+  --ink: #20231f;
+  --ink-dim: #62645d;
+  --ink-faint: #65655e;
+  --phos: #536044;
+  --phos-dim: #3c4832;
+  --cyan: #a24e31;
+  --amber: #d99639;
+  --red: #a24e31;
+  --violet: #75634d;
+  --listen: #a24e31;
+  --confirm: #536044;
+  --compare: #75634d;
+  --pitfall: #d99639;
+  --source: #536044;
+  --radius: 17px;
+  --shadow-float: 0 16px 38px rgba(69, 57, 39, .08);
+  --shadow-card: 0 9px 24px rgba(69, 57, 39, .07);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, .7);
+  --sans: "IBM Plex Sans Local", "IBM Plex Sans", sans-serif;
+  --mono: "IBM Plex Sans Local", "IBM Plex Sans", sans-serif;
+  --display: "Manrope Local", Manrope, sans-serif;
   background: var(--bg);
   color: var(--ink);
+  color-scheme: light;
   font-variant-numeric: tabular-nums;
 }
 
@@ -242,7 +269,7 @@ select { width: 100%; min-height: 46px; padding: 10px 36px 10px 12px; border: 1p
 .source-columns p { margin: 0; color: var(--ink-dim); font-size: 13px; }
 .source-columns strong { color: var(--ink); }
 
-/* Clinical Atelier — a tactile, editorial instrument surface. */
+/* Auscultation atlas base layout; the CRRT paper system is applied below. */
 .auscultation-page .brand {
   color: #183448;
 }
@@ -727,6 +754,509 @@ select { width: 100%; min-height: 46px; padding: 10px 36px 10px 12px; border: 1p
 
 .source-columns p {
   color: #c2d0d9;
+}
+
+/* CRRT ICU paper system — shared visual language across the two courses. */
+.auscultation-page h1,
+.auscultation-page h2,
+.auscultation-page h3,
+.auscultation-page h4 {
+  font-family: var(--display);
+  font-weight: 760;
+  letter-spacing: -.04em;
+}
+
+.auscultation-page .topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(251, 245, 233, .96);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.auscultation-page .brand {
+  color: var(--ink);
+}
+
+.auscultation-page .brand-mark {
+  color: var(--rust, #a24e31);
+  filter: none;
+}
+
+.auscultation-page .brand em {
+  color: var(--rust, #a24e31);
+}
+
+.module-nav {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .32);
+  box-shadow: none;
+}
+
+.module-tab {
+  border-radius: 10px;
+}
+
+.module-tab.is-active {
+  background: var(--olive-dark, #3c4832);
+  color: #fffdf7;
+  box-shadow: none;
+}
+
+.back-link {
+  color: var(--muted, #6b6d65);
+}
+
+.aus-shell {
+  width: min(1320px, calc(100% - 36px));
+}
+
+.condition-rail,
+.sound-console,
+.exam-panel,
+.source-panel {
+  border: 0;
+  border-radius: 17px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.condition-rail {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .34);
+}
+
+.rail-intro {
+  border-bottom-color: var(--line);
+  background: var(--paper-deep, #f1e6d3);
+}
+
+.rail-intro h1 {
+  color: var(--ink);
+  font-size: 27px;
+}
+
+.rail-intro .eyebrow,
+.auscultation-page .eyebrow {
+  color: var(--rust, #a24e31);
+}
+
+.rail-intro p:last-child {
+  color: var(--muted, #6b6d65);
+}
+
+.rail-intro p strong {
+  color: var(--olive-dark, #3c4832);
+}
+
+.condition-list {
+  scrollbar-color: var(--line) transparent;
+}
+
+.condition-group {
+  color: var(--muted, #6b6d65);
+}
+
+.condition-button {
+  border: 1px solid transparent;
+  border-radius: 15px;
+  color: var(--ink);
+}
+
+.condition-button:hover {
+  background: rgba(255, 255, 255, .54);
+  color: var(--ink);
+  transform: none;
+}
+
+.condition-button.is-active {
+  border-color: #a9b599;
+  background: var(--olive-soft, #dfe5d4);
+  color: var(--ink);
+  box-shadow: none;
+  transform: none;
+}
+
+.condition-code,
+.condition-button.is-active .condition-code {
+  color: var(--rust, #a24e31);
+}
+
+.availability-dot {
+  background: var(--olive, #536044);
+  box-shadow: none;
+}
+
+.availability-dot.pending {
+  background: var(--amber, #d99639);
+}
+
+.mobile-condition-select {
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.mobile-condition-select span {
+  color: var(--muted, #6b6d65);
+}
+
+.mobile-condition-select select,
+.auscultation-page select {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .56);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.sound-console {
+  overflow: visible;
+  padding: clamp(8px, 2vw, 28px);
+}
+
+.sound-console::before {
+  display: none;
+}
+
+.sound-heading h2 {
+  color: var(--ink);
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1;
+}
+
+.sound-badges .badge {
+  border: 0;
+  background: var(--rust-soft, #f2ddd3);
+  color: var(--rust, #a24e31);
+  box-shadow: none;
+}
+
+.source-status {
+  background: var(--olive-soft, #dfe5d4);
+  color: var(--olive-dark, #3c4832);
+}
+
+.source-status.pending {
+  background: #f5e6c8;
+  color: #80551c;
+}
+
+.case-timing {
+  color: var(--olive, #536044);
+}
+
+.source-switcher label {
+  color: var(--muted, #6b6d65);
+}
+
+.monitor,
+.exam-audio-frame {
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .38);
+  box-shadow: none;
+}
+
+.monitor-head {
+  border-bottom-color: var(--line);
+  background: var(--paper-deep, #f1e6d3);
+  color: var(--muted, #6b6d65);
+}
+
+#waveform,
+#examWaveform {
+  background-color: rgba(255, 255, 255, .34);
+  background-image: linear-gradient(rgba(162, 78, 49, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(162, 78, 49, .055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.cycle-strip {
+  border-color: var(--line);
+  color: var(--muted, #6b6d65);
+}
+
+.cycle-strip span {
+  border-right-color: var(--line);
+}
+
+.cycle-strip .tone {
+  color: var(--rust, #a24e31);
+}
+
+.cycle-strip .systole {
+  background: rgba(162, 78, 49, .07);
+}
+
+.cycle-strip .diastole {
+  background: rgba(83, 96, 68, .07);
+}
+
+.cycle-note,
+.scrub-wrap span {
+  color: var(--muted, #6b6d65);
+}
+
+.scrub-wrap input {
+  accent-color: var(--rust, #a24e31);
+}
+
+.play-button,
+.auscultation-page .primary-button {
+  border: 1px solid var(--olive-dark, #3c4832);
+  border-radius: 14px;
+  background: var(--olive-dark, #3c4832);
+  color: #fffdf7;
+  box-shadow: 0 11px 24px rgba(60, 72, 50, .18);
+}
+
+.play-button:hover:not(:disabled),
+.auscultation-page .primary-button:hover:not(:disabled) {
+  background: var(--olive, #536044);
+  color: #fffdf7;
+  box-shadow: 0 13px 28px rgba(60, 72, 50, .22);
+}
+
+.icon-button {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .48);
+  color: var(--olive-dark, #3c4832);
+  box-shadow: none;
+}
+
+.icon-button[aria-pressed="true"] {
+  border-color: var(--olive, #536044);
+  background: var(--olive, #536044);
+  color: #fffdf7;
+}
+
+.clinical-card {
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .34);
+  box-shadow: none;
+}
+
+.recognition-card,
+.map-card,
+.facts-card,
+.exam-panel {
+  border-top: 1px solid var(--line);
+}
+
+.recognition-lead {
+  background: transparent;
+}
+
+.signal-label::before {
+  box-shadow: none;
+}
+
+.hallmark,
+.recognition-cues li,
+.recognition-row p:last-child,
+.detail-section > p:last-child {
+  color: var(--muted, #6b6d65);
+}
+
+.recognition-cues li::before {
+  border: 1px solid #c6b79f;
+  background: var(--paper-deep, #f1e6d3);
+  color: var(--rust, #a24e31);
+  box-shadow: none;
+}
+
+.pattern-code {
+  border: 1px solid #a9b599;
+  background: var(--olive-soft, #dfe5d4);
+  color: var(--olive-dark, #3c4832);
+  box-shadow: none;
+}
+
+.recognition-actions,
+.details-content {
+  background: var(--line);
+}
+
+.recognition-confirm {
+  background: var(--olive-soft, #dfe5d4);
+}
+
+.recognition-compare {
+  background: var(--paper-deep, #f1e6d3);
+}
+
+.recognition-details {
+  background: rgba(255, 255, 255, .28);
+}
+
+.recognition-details summary:hover {
+  background: rgba(255, 255, 255, .44);
+}
+
+.details-icon {
+  border: 1px solid var(--line);
+  background: transparent;
+  stroke: var(--olive, #536044);
+  box-shadow: none;
+}
+
+.detail-section {
+  background: var(--olive-soft, #dfe5d4);
+}
+
+.detail-pitfall {
+  background: #f5e6c8;
+}
+
+.detail-sources {
+  background: var(--paper-deep, #f1e6d3);
+}
+
+.case-sources a {
+  color: var(--olive-dark, #3c4832);
+}
+
+.map-card {
+  border-color: var(--olive-dark, #3c4832);
+  background: var(--olive-dark, #3c4832);
+  color: #fffdf7;
+}
+
+.map-card .eyebrow,
+.map-card .card-head span {
+  color: #d8b881;
+}
+
+.torso-line {
+  stroke: #d4d9ce;
+}
+
+.site-point circle {
+  fill: #46543b;
+  stroke: #aeb7a3;
+  filter: none;
+}
+
+.site-point text {
+  fill: #d4d9ce;
+}
+
+.site-point.is-active circle {
+  fill: var(--amber, #d99639);
+  stroke: #fffdf7;
+  filter: drop-shadow(0 5px 6px rgba(217, 150, 57, .2));
+}
+
+.site-point.is-active text {
+  fill: #f0c680;
+}
+
+.facts-card {
+  background: var(--paper-deep, #f1e6d3);
+}
+
+.facts-card div {
+  border-bottom-color: var(--line);
+}
+
+.facts-card dt {
+  color: var(--rust, #a24e31);
+}
+
+.facts-card dd {
+  color: var(--ink);
+}
+
+.exam-panel {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mode-card,
+.exam-answer {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .34);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.mode-card:hover,
+.exam-answer:hover:not(:disabled) {
+  border-color: #b9ad97;
+  background: rgba(255, 255, 255, .62);
+  box-shadow: none;
+}
+
+.mode-card.is-selected {
+  border-color: #a9b599;
+  background: var(--olive-soft, #dfe5d4);
+  box-shadow: none;
+}
+
+.mode-index {
+  color: var(--rust, #a24e31);
+}
+
+.exam-site {
+  border-top-color: var(--line);
+  color: var(--olive, #536044);
+}
+
+.exam-answer.correct,
+.exam-feedback {
+  border-color: #a9b599;
+  background: var(--olive-soft, #dfe5d4);
+}
+
+.exam-answer.incorrect,
+.exam-feedback.bad {
+  border-color: #d0a59b;
+  background: var(--rust-soft, #f2ddd3);
+}
+
+.exam-feedback,
+.exam-feedback.bad {
+  color: var(--ink-dim);
+  box-shadow: none;
+}
+
+.result-score strong {
+  color: var(--rust, #a24e31);
+}
+
+.secondary-button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.source-panel {
+  border: 1px solid var(--line);
+  background: var(--paper-deep, #f1e6d3);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.source-panel .eyebrow {
+  color: var(--rust, #a24e31);
+}
+
+.source-panel h2,
+.source-columns strong {
+  color: var(--ink);
+}
+
+.source-columns p {
+  color: var(--muted, #6b6d65);
+}
+
+.auscultation-page footer {
+  border-top-color: var(--line);
+  background: var(--paper-deep, #f1e6d3);
+  color: var(--muted, #6b6d65);
 }
 
 @media (max-width: 1080px) {

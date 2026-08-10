@@ -53,19 +53,24 @@ if (!app.includes("[item.case, ...distractors]")) failures.push("Не знайд
 if (!app.includes("function resetExam()")) failures.push("Не знайдено скидання результату.");
 
 for (const designContract of [
-  '--bg: #edf1f4',
+  '--paper: #fbf5e9',
+  '--olive: #536044',
+  '--rust: #a24e31',
   '--shadow-float:',
-  'background: #173348',
-  'font-family: "Commissioner"',
-  '--display: "Commissioner", system-ui, sans-serif'
+  'CRRT ICU paper system',
+  'font-family: "IBM Plex Sans Local"',
+  'font-family: "Manrope Local"'
 ]) {
   if (!css.includes(designContract)) failures.push(`Відсутній дизайн-контракт: ${designContract}`);
 }
-if (!html.includes('<meta name="theme-color" content="#edf1f4">')) failures.push("Theme color не відповідає Clinical Atelier.");
+if (!html.includes('<meta name="theme-color" content="#fbf5e9">')) failures.push("Theme color не відповідає CRRT paper system.");
+if (html.includes('M1 17h9l3-9')) failures.push("ECG-знак не видалено з аускультаційного бренду.");
 
 for (const font of [
-  "assets/fonts/commissioner-cyrillic.woff2",
-  "assets/fonts/commissioner-latin.woff2"
+  "assets/fonts/ibm-plex-sans-cyrillic.woff2",
+  "assets/fonts/ibm-plex-sans-latin.woff2",
+  "assets/fonts/manrope-cyrillic.woff2",
+  "assets/fonts/manrope-latin.woff2"
 ]) {
   if (!fs.existsSync(path.join(root, font))) failures.push(`Відсутній локальний шрифт: ${font}`);
 }

@@ -41,7 +41,7 @@ The trainer is a separate page-project beside the existing anesthesiology portal
 
 ## Brand Commitments
 
-Reuse the established anesthesiology portal's task structure while giving the auscultation lab its own Clinical Atelier identity. The trainer keeps IBM Plex; the auscultation surface uses self-hosted sans-serif Commissioner throughout, with scale, weight and tracking separating headings from interface reading. Its warm-white floating cards, deep-blue navigation rail, inset sound monitor and distinct blue, mint, violet and amber learning signals create a tactile clinical object instead of a generic dark dashboard.
+Reuse the established anesthesiology portal's task structure and preserve the main trainer's dark Clinical Monitor identity. The auscultation page deliberately shares the CRRT ICU Course visual language: warm paper surfaces, olive structure and actions, rust emphasis, amber cautions, and thin warm-beige lines. It uses self-hosted Manrope for display text and self-hosted IBM Plex Sans for reading while keeping the cardiology-specific master-detail atlas, decoded audio waveform, chest-site map, semantic recognition blocks, and guided or audio-only exam.
 
 ## Evidence on Hand
 
